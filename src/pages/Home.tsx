@@ -1,34 +1,39 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import RepoCard from "../components/repoCard";
+
+type Repo = {
+  id: number;
+  name: string;
+  description: string;
+  language: string;
+};
 
 function Home() {
-  const [repos, setRepos] = useState<any[]>([]);
+  const [repos, setRepos] = useState<Repo[]>([]);
 
   useEffect(() => {
-    fetch("https://api.github.com/users/YOUR_USERNAME/repos")
-      .then((res) => res.json())
-      .then(setRepos);
+    const fetchRepos = async () => {
+      const res = await fetch(
+        "https://api.github.com/users/YOUR_USERNAME/repos"
+      );
+      const data = await res.json();
+      setRepos(data);
+    };
+
+    fetchRepos();
   }, []);
 
   return (
     <div className="p-10">
-      <h1 className="text-3xl font-bold mb-6">
-        My Projects
+      <h1 className="text-3xl font-bold mb-8">
+        My GitHub Projects
       </h1>
 
-      {repos.map((repo) => (
-        <Link key={repo.id} to={`/repo/${repo.name}`}>
-          <div className="border p-4 mb-4 rounded hover:bg-gray-100 cursor-pointer">
-            <h2 className="text-xl font-semibold">
-              {repo.name}
-            </h2>
-
-            <p className="text-gray-600">
-              {repo.description}
-            </p>
-          </div>
-        </Link>
-      ))}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {repos.map((repo) => (
+          <RepoCard key={repo.id} repo={repo} />
+        ))}
+      </div>
     </div>
   );
 }
