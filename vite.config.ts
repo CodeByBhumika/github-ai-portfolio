@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
   ],
-  base: "/github-ai-portfolio",
+  base: "/github-ai-portfolio/",
 })
